@@ -29,6 +29,7 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. */
     trace: 'on-first-retry',
+    // headless: false, // run with browser UI
 
     /* Run with browser UI */
     headless: false,
@@ -48,4 +49,9 @@ export default defineConfig({
   //   url: 'http://localhost:3000',
   //   reuseExistingServer: !process.env.CI,
   // },
+  webServer: {
+    command: 'node index.js',
+    url: 'http://localhost:5050',
+    reuseExistingServer: !process.env.CI,
+  },
 });
